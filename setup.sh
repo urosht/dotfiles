@@ -18,6 +18,7 @@ source $DOTFILES/scripts/manjaro-setup.sh
 # Link dotfiles and set up tools
 source $DOTFILES/scripts/links.sh
 source $DOTFILES/scripts/konsole.sh
+source $DOTFILES/scripts/solaar.sh
 source $DOTFILES/scripts/tmux.sh
 source $DOTFILES/scripts/vim.sh
 source $DOTFILES/scripts/zsh.sh

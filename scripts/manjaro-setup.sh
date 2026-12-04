@@ -27,6 +27,7 @@ pamac install --no-confirm \
 	htop \
 	jq \
 	fastfetch \
+	solaar \
 	ttf-mononoki-nerd \
 	python \
 	uv \

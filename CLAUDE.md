@@ -35,7 +35,8 @@ This script:
 2. Updates the system and installs packages via `scripts/manjaro-setup.sh` (pamac, repos + AUR), enables Docker, installs Claude Code and copies `claude/CLAUDE.md`
 3. Creates symlinks for all `.symlink` files (existing regular files are backed up to `*.bak`)
 4. Links the Konsole profile and makes it default (`scripts/konsole.sh`)
-5. Sets up tmux (TPM), neovim (vim-plug) and zsh as default shell
+5. Sets up Solaar autostart and Logitech device settings (`scripts/solaar.sh`)
+6. Sets up tmux (TPM), neovim (vim-plug) and zsh as default shell
 
 ## Key Configuration Files
 
@@ -68,6 +69,15 @@ Kept intentionally minimal (no plugin manager):
 
 ### Konsole Configuration
 - `konsole/Dotfiles.profile` - Konsole profile (font, color scheme), symlinked to `~/.local/share/konsole/` and set as `DefaultProfile` in `konsolerc`
+
+### Solaar Configuration
+Manages Logitech peripherals (MX Mechanical keyboard, MX Master mouse).
+- `solaar/solaar.desktop` - Autostart entry, symlinked to `~/.config/autostart/` by `scripts/solaar.sh` so Solaar runs hidden in the tray and reapplies device settings on every reconnect
+- `scripts/solaar.sh` - Links the autostart entry and sets `fn-swap false` on the MX Mechanical (F1-F12 send function keys, hold Fn for media/brightness)
+
+Device settings live in `~/.config/solaar/config.yaml`, which Solaar rewrites at
+runtime (including battery levels), so it is not tracked here. Settings that
+should survive a reinstall go into `scripts/solaar.sh` as `solaar config` calls.
 
 ### Claude Code Configuration
 The global Claude instructions are stored in `claude/CLAUDE.md` and copied to `~/.claude/CLAUDE.md` by `scripts/manjaro-setup.sh`. This file contains general programming guidelines and is separate from this repository-specific documentation.
