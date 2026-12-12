@@ -55,13 +55,12 @@ pamac build --no-confirm \
 	losslesscut-bin
 
 # --- Docker ---
-#echo -e "\n=== Enabling Docker ==="
-#sudo systemctl enable --now docker.service
-#if ! groups "$USER" | grep -qw docker; then
-#	sudo usermod -aG docker "$USER"
-#	echo "Added $USER to the docker group (log out and back in to apply)."
-#fi
-#
+echo -e "\n=== Enabling Docker ==="
+sudo systemctl enable --now docker.service
+if ! groups "$USER" | grep -qw docker; then
+	sudo usermod -aG docker "$USER"
+	echo "Added $USER to the docker group (log out and back in to apply)."
+fi
 
 # --- Claude ---
 echo -e "\n=== Setting up Claude Code ==="
