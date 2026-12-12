@@ -51,7 +51,8 @@ pamac build --no-confirm \
 	cursor-bin \
 	postman-bin \
 	notion-app-electron \
-	todoist-appimage
+	todoist-appimage \
+	losslesscut-bin
 
 # --- Docker ---
 #echo -e "\n=== Enabling Docker ==="
