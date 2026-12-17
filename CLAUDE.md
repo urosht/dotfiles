@@ -32,7 +32,7 @@ The `scripts/links.sh` script finds all files ending in `.symlink` and creates `
 ```
 This script:
 1. Verifies the OS is Manjaro (exits otherwise)
-2. Updates the system and installs packages via `scripts/manjaro-setup.sh` (pamac, repos + AUR), enables Docker, installs Claude Code and copies `claude/CLAUDE.md`
+2. Updates the system and installs packages via `scripts/manjaro-setup.sh` (pamac, repos + AUR), enables Docker, installs Claude Code and the opencode CLI, and copies `claude/CLAUDE.md`
 3. Creates symlinks for all `.symlink` files (existing regular files are backed up to `*.bak`)
 4. Links the Konsole profile and makes it default (`scripts/konsole.sh`)
 5. Sets up Solaar autostart and Logitech device settings (`scripts/solaar.sh`)
@@ -43,7 +43,7 @@ This script:
 ### zsh Configuration
 Kept intentionally minimal (no plugin manager):
 - `zsh/zshenv.symlink` - Environment variables, sourced first by all scripts
-- `zsh/zprofile.symlink` - Login shell PATH (`~/.local/bin`, `~/go/bin`)
+- `zsh/zprofile.symlink` - Login shell PATH (`~/.local/bin`, `~/go/bin`, `~/.opencode/bin`)
 - `zsh/zshrc.symlink` - Entry point that loads all `*.zsh` files
 - `zsh/aliases.zsh` - Shell aliases
 - `zsh/autosuggestions.zsh` - Fish-like inline history suggestions (CTRL + SPACE accepts)
@@ -78,6 +78,18 @@ Manages Logitech peripherals (MX Mechanical keyboard, MX Master mouse).
 Device settings live in `~/.config/solaar/config.yaml`, which Solaar rewrites at
 runtime (including battery levels), so it is not tracked here. Settings that
 should survive a reinstall go into `scripts/solaar.sh` as `solaar config` calls.
+
+### opencode Configuration
+The desktop app comes from the AUR (`opencode-desktop-bin`) and is launched as
+`opencode-desktop`; that package renames the binary so it does not collide with
+the CLI. The CLI is installed by the official installer into `~/.opencode/bin`
+and updates itself, so it is not covered by `pamac update`. The installer runs
+with `--no-modify-path` because it would otherwise append a `PATH` line to
+`~/.zshrc`, which is a symlink into this repository; `zsh/zprofile.symlink`
+holds that `PATH` entry instead.
+
+Note the AUR's `opencode-bin` is a stale major version behind; `opencode-beta`
+is the package that tracks current stable if a pamac-managed CLI is ever wanted.
 
 ### Claude Code Configuration
 The global Claude instructions are stored in `claude/CLAUDE.md` and copied to `~/.claude/CLAUDE.md` by `scripts/manjaro-setup.sh`. This file contains general programming guidelines and is separate from this repository-specific documentation.
