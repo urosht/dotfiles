@@ -26,6 +26,7 @@ pamac install --no-confirm \
 	bind \
 	htop \
 	jq \
+	ripgrep \
 	fastfetch \
 	solaar \
 	ttf-mononoki-nerd \
@@ -52,7 +53,8 @@ pamac build --no-confirm \
 	postman-bin \
 	notion-app-electron \
 	todoist-appimage \
-	losslesscut-bin
+	losslesscut-bin \
+	opencode-desktop-bin
 
 # --- Docker ---
 echo -e "\n=== Enabling Docker ==="
@@ -73,4 +75,14 @@ if [ -f "$DOTFILES/claude/CLAUDE.md" ]; then
 	echo "CLAUDE.md installed."
 else
 	echo "Warning: CLAUDE.md not found in dotfiles repository."
+fi
+
+# --- opencode ---
+echo -e "\n=== Setting up opencode CLI ==="
+# --no-modify-path keeps the installer out of ~/.zshrc, which is a symlink into
+# this repository; $HOME/.opencode/bin is on PATH via zsh/zprofile.symlink.
+if [ ! -x "$HOME/.opencode/bin/opencode" ]; then
+	curl -fsSL https://opencode.ai/install | bash -s -- --no-modify-path
+else
+	echo "opencode already installed; it updates itself."
 fi

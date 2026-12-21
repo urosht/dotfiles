@@ -2,3 +2,6 @@
 
 # User binaries (claude, uv tools) and Go binaries
 export PATH="$HOME/.local/bin:$HOME/go/bin:$PATH"
+
+# opencode CLI
+export PATH="$HOME/.opencode/bin:$PATH"
